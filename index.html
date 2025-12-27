@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>空闲时间选择</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        td input {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>选择你的空闲时间</h1>
+    <form id="schedule-form">
+        <table>
+            <thead>
+                <tr>
+                    <th>时间/星期</th>
+                    <th>周一</th>
+                    <th>周二</th>
+                    <th>周三</th>
+                    <th>周四</th>
+                    <th>周五</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>8:00-9:00</td>
+                    <td><input type="checkbox" name="monday-8-9"></td>
+                    <td><input type="checkbox" name="tuesday-8-9"></td>
+                    <td><input type="checkbox" name="wednesday-8-9"></td>
+                    <td><input type="checkbox" name="thursday-8-9"></td>
+                    <td><input type="checkbox" name="friday-8-9"></td>
+                </tr>
+                <tr>
+                    <td>9:30-10:30</td>
+                    <td><input type="checkbox" name="monday-9-30-10-30"></td>
+                    <td><input type="checkbox" name="tuesday-9-30-10-30"></td>
+                    <td><input type="checkbox" name="wednesday-9-30-10-30"></td>
+                    <td><input type="checkbox" name="thursday-9-30-10-30"></td>
+                    <td><input type="checkbox" name="friday-9-30-10-30"></td>
+                </tr>
+                <tr>
+                    <td>10:45-11:30</td>
+                    <td><input type="checkbox" name="monday-10-45-11-30"></td>
+                    <td><input type="checkbox" name="tuesday-10-45-11-30"></td>
+                    <td><input type="checkbox" name="wednesday-10-45-11-30"></td>
+                    <td><input type="checkbox" name="thursday-10-45-11-30"></td>
+                    <td><input type="checkbox" name="friday-10-45-11-30"></td>
+                </tr>
+                <tr>
+                    <td>14:00-15:00</td>
+                    <td><input type="checkbox" name="monday-14-00-15-00"></td>
+                    <td><input type="checkbox" name="tuesday-14-00-15-00"></td>
+                    <td><input type="checkbox" name="wednesday-14-00-15-00"></td>
+                    <td><input type="checkbox" name="thursday-14-00-15-00"></td>
+                    <td><input type="checkbox" name="friday-14-00-15-00"></td>
+                </tr>
+                <tr>
+                    <td>15:20-16:20</td>
+                    <td><input type="checkbox" name="monday-15-20-16-20"></td>
+                    <td><input type="checkbox" name="tuesday-15-20-16-20"></td>
+                    <td><input type="checkbox" name="wednesday-15-20-16-20"></td>
+                    <td><input type="checkbox" name="thursday-15-20-16-20"></td>
+                    <td><input type="checkbox" name="friday-15-20-16-20"></td>
+                </tr>
+                <tr>
+                    <td>16:30-17:30</td>
+                    <td><input type="checkbox" name="monday-16-30-17-30"></td>
+                    <td><input type="checkbox" name="tuesday-16-30-17-30"></td>
+                    <td><input type="checkbox" name="wednesday-16-30-17-30"></td>
+                    <td><input type="checkbox" name="thursday-16-30-17-30"></td>
+                    <td><input type="checkbox" name="friday-16-30-17-30"></td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+        <button type="submit">提交选择</button>
+    </form>
+
+    <script>
+        // 用于提交表单数据的处理（示范）
+        document.getElementById('schedule-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            let result = '';
+            for (let [name, value] of formData.entries()) {
+                result += `${name}: ${value}\n`;
+            }
+            alert('已提交的空闲时间：\n' + result);
+        });
+    </script>
+</body>
+</html>
